@@ -1,0 +1,1158 @@
+<!-- make no change unless the ones asked for -->
+ <!-- add the add window in the top and add the game-card with ID30-->
+  <!--  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕹 Ruby pc.gg - Game Download Portal</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4ecca3;
+            --primary-dark: #3bb992;
+            --secondary: #16213e;
+            --secondary-light: #1a1a2e;
+            --accent: #0f3460;
+            --text: #e6e6e6;
+            --text-light: #b8b8b8;
+            --text-muted: #8a8a8a;
+            --danger: #e94560;
+            --success: #4ecca3;
+        }
+        
+        body {
+            background-color: var(--secondary-light);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        h1, h2, h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(78, 204, 163, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(22, 33, 62, 0.8), rgba(22, 33, 62, 0.9)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-light);
+        }
+        
+        /* Search Section */
+        .search-section {
+            background: var(--secondary);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .search-container {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        #search-input {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            background: var(--accent);
+            color: var(--text);
+            font-size: 16px;
+        }
+        
+        #search-input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        #search-btn {
+            padding: 14px 20px;
+            background: var(--primary);
+            color: var(--secondary-light);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        #search-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .filter-btn {
+            padding: 8px 15px;
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--secondary-light);
+        }
+        
+        .filter-btn:hover {
+            background: var(--primary);
+            color: var(--secondary-light);
+        }
+        
+        /* Game Grid */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .game-card {
+            background: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .game-thumb {
+            height: 180px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-thumb::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .game-card:hover .game-thumb::after {
+            opacity: 1;
+        }
+        
+        .game-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .game-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .game-description {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            flex-grow: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            /* -webkit-line-clamp: 3; */
+            -webkit-box-orient: vertical;
+        }
+        
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+        
+        .game-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .game-tag {
+            background: rgba(78, 204, 163, 0.2);
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+        
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: var(--secondary-light);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.3s;
+            margin-top: auto;
+        }
+        
+        .download-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: auto;
+            background: var(--secondary);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .game-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 5px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.3s, transform 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .notification.success {
+            background: var(--success);
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Hidden elements */
+        .hidden {
+            display: none;
+        }
+        
+        .no-games {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+        
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Game Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: var(--secondary);
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        
+        .modal-game-thumb {
+            height: 300px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 80px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-game-info {
+            margin-bottom: 20px;
+        }
+        
+        .modal-game-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .modal-game-description {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .modal-game-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .meta-item {
+            background: var(--accent);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .meta-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        
+        .meta-value {
+            font-size: 16px;
+            color: var(--text);
+        }
+        
+        .modal-download-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--secondary-light);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.3s;
+            font-size: 16px;
+        }
+        
+        .modal-download-btn:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span class="logo-icon">🕹</span>
+                    <span>Ruby pc.gg</span>
+                </div>
+                <!-- add a ad window here -->
+                <!-- it shoudl not be bigger then 400px and shoudl have border-radius -->
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Discover & Download Amazing Games</h1>
+            <p>Your ultimate source for the latest and greatest PC games. Fast downloads, verified and safe files,</p>
+        </div>
+
+        <div class="search-section">
+            <h2>Find Your Next Game</h2>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search games by name, category, or description...">
+                <button id="search-btn">Search</button>
+            </div>
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">All Games</button>
+                <button class="filter-btn" data-filter="action">Action</button>
+                <button class="filter-btn" data-filter="rpg">RPG</button>
+                <button class="filter-btn" data-filter="racing">Racing</button>
+                <button class="filter-btn" data-filter="shooter">Shooter</button>
+                <button class="filter-btn" data-filter="open world">Open World</button>
+            </div>
+        </div>
+
+        <div class="game-grid" id="game-grid">
+            <!-- Game cards will be generated here -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 🕹 Ruby pc.gg - Game Downloading Portal | The fastest one at that</p>
+        </div>
+    </footer>
+
+    <!-- Game Details Modal -->
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-content">
+                <!-- Modal content will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const gameGrid = document.getElementById('game-grid');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('game-modal');
+        const modalContent = document.getElementById('modal-content');
+        const closeModal = document.querySelector('.close-modal');
+
+        // Games data
+        const games = [
+            {
+                id: 1,
+                title: "Forza Horizon 5: Premium Edition",
+                description: "Forza Horizon 5: Premium Edition takes you to vibrant and ever-evolving open world landscapes of Mexico with limitless, fun driving action in hundreds of the world's greatest cars. Explore a world of striking contrast and beauty. Discover living deserts, lush jungles, historic cities, hidden ruins, pristine beaches, vast canyons and a towering snow-capped volcano.",
+                category: "Arcade, Racing, Open world",
+                size: "from 73.5 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1zHwMuxiYND5A91GNBmVsOFvTMHAcW6PN/export?format=xlsx",
+                downloads: 15420,
+                uploadDate: "2024-03-15",
+                rating: 4.8,
+                tags: ["Racing", "Open World", "Cars", "Multiplayer"]
+            },
+            {
+                id: 2,
+                title: "Red Dead Redemption 2",
+                description: "Red Dead Redemption 2 is an epic tale of life in America's unforgiving heartland. The game's vast and atmospheric world also provides the foundation for a brand new online multiplayer experience. America, 1899. The end of the wild west era has begun as lawmen hunt down the last remaining outlaw gangs.",
+                category: "Action, Shooter, Open world, 3D",
+                size: "68.8 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1WNth24w7oUuMWl4Qghgl4LwdvVQzUHlY/export?format=xlsx",
+                downloads: 21850,
+                uploadDate: "2024-02-28",
+                rating: 4.9,
+                tags: ["Open World", "Western", "Story-Rich", "Adventure"]
+            },
+            {
+                id: 3,
+                title: "Grand Theft Auto V / GTA 5",
+                description: "Grand Theft Auto V for PC offers players the option to explore the award-winning world of Los Santos and Blaine County in resolutions of up to 4k and beyond, as well as the chance to experience the game running at 60 frames per second. The game offers a huge range of PC-specific customization options.",
+                category: "Action, Shooter, Driving, Open world",
+                size: "51.1 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1umx3j4RK5Q8rDDgqYV0deFQ6mijHkXjR/export?format=xlsx",
+                downloads: 35210,
+                uploadDate: "2024-01-10",
+                rating: 4.7,
+                tags: ["Open World", "Action", "Multiplayer", "Sandbox"]
+            },
+            {
+                id: 4,
+                title: "Call of Duty: Modern Warfare II",
+                description: "Call of Duty: Modern Warfare II drops players into an unprecedented global conflict that features the return of the iconic Operators of Task Force 141. From small-scale, high-stakes infiltration tactical ops to highly classified missions, players will deploy alongside friends in a truly immersive experience.",
+                category: "Action, Shooter, First-person, 3D",
+                size: "22.5 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/168M1X8Lv23_JLuOnWXGPlxvQNHA2RbGm/export?format=xlsx",
+                downloads: 12450,
+                uploadDate: "2024-04-05",
+                rating: 4.5,
+                tags: ["FPS", "Multiplayer", "Action", "Modern Warfare"]
+            },
+            {
+                id: 5,
+                title: "Marvel's Spider-Man 2: Digital Deluxe Edition",
+                description: "Marvel's Spider-Man 2: Digital Deluxe Edition builds on the critically acclaimed Marvel's Spider-Man franchise with an evolved gameplay experience. Swing, jump and utilize the new Web Wings to travel across Marvel's New York, quickly switching between Peter Parker and Miles Morales to experience different stories.",
+                category: "Action, Open world, Third-person, 3D",
+                size: "64.5 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1mgpuS4euNzEob1cEipivT1s_waM0F6ZQeUgSGFw3jD0/export?format=xlsx",
+                downloads: 9850,
+                uploadDate: "2024-03-22",
+                rating: 4.8,
+                tags: ["Superhero", "Open World", "Action", "Story-Rich"]
+            },
+            {
+                id: 6,
+                title: "Clair Obscur: Expedition 33 – Deluxe Edition",
+                description: "Clair Obscur: Expedition 33 is a unique turn-based RPG set in a stunning art nouveau world. Every year, the Paintress wakes up and paints a number on her canvas, dooming everyone of that age to death. Assemble your team, master the combat system, and break the cycle before the clock runs out.",
+                category: "RPG, Third-person, 3D, Turn-based",
+                size: "31.3 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1XYNneWxT7NGSHeaH3sXoHYxCPDWBDJNK-RdxYmYghaw/export?format=xlsx",
+                downloads: 7450,
+                uploadDate: "2024-04-12",
+                rating: 4.6,
+                tags: ["RPG", "Turn-Based", "Fantasy", "Story-Rich"]
+            },
+            {
+                id: 7,
+                title: "Call of Duty: Vanguard",
+                description: "Call of Duty: Vanguard delivers a deeply engaging single player Campaign, a massive Multiplayer offering with over 20 maps at launch, and an exciting new Zombies experience developed by Treyarch. The Call of Duty franchise continues with Vanguard, developed by Sledgehammer Games.",
+                category: "Action, Shooter, World War II, First-person, 3D",
+                size: "41.8 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1WPLgolMkhreqMODI_QF_KsyLnJF7gMZhD3tBX1NFVFo/export?format=xlsx",
+                downloads: 11230,
+                uploadDate: "2024-02-15",
+                rating: 4.4,
+                tags: ["FPS", "WWII", "Multiplayer", "Action"]
+            },
+             {
+                id: 30,
+                title: "",
+                description: "",
+                category: "",
+                size: "",
+                downloadLink: "/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "", "", "", "", "" ]
+            },
+            {
+                id: 9,
+                title: "Dying Light: The Beast – Deluxe Edition",
+                description: "Dying Light: The Beast – Deluxe Edition is a Action, Open world, First-person, 3D, Horror, Post-apocalypse, Zombies game made by Techland",
+                category: " Action, Open world, First-person, 3D, Horror, Post-apocalypse, Zombies",
+                size: "71.9 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/15ZJIDuFcQ0BDR3aKu2UYCZxMBNfbRtInKOzNcFXPZ68/export?format=xlsx",
+                downloads: 26000,
+                uploadDate: "10/10/25",
+                rating: 4.5/5,
+                tags: [ "Action", "Openwordl" ],
+
+            },
+            {
+                id: 10,
+                title: "SILENT HILL f: Digital Deluxe Edition",
+                description: "SILENT HILL f: Digital Deluxe Edition  is a: Action, Adventure, Third-person, 3D, Horror game made by Konami Digital Entertainment, NeoBards Entertainment",
+                category: " Action, Adventure, Third-person, 3D, Horror ",
+                size: "41.6 GB",
+                downloadLink: "",
+                downloads: "https://docs.google.com/spreadsheets/d/1gWVO0Rl2XFR8gjwDEdKg171gBqRHlFjGHyKmLboauS4/export?format=xlsx",
+                uploadDate: "10/10/25",
+                rating: 4.5/5,
+                tags: [ "Action", "Adventure" ]
+            },
+            {
+                id: 11,
+                title: "Hell is Us: Deluxe Edition",
+                description: "Hell is Us: Deluxe Edition  is a:  Action, Third-person, 3D, Post-apocalypse game made by Rogue Factor, Nacon",
+                category: " Action, Adventure, Third-person, 3D, Horror ",
+                size: "41.6 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1gWVO0Rl2XFR8gjwDEdKg171gBqRHlFjGHyKmLboauS4/export?format=xlsx",
+                downloads: "",
+                uploadDate: "10/10/25",
+                rating: 4.5/5,
+                tags: [ "Action", "Adventure" ]
+            },
+            {
+                id: 12,
+                title: "Ghost of Tsushima DIRECTOR’S CUT",
+                description: "Ghost of Tsushima DIRECTOR’S CUT  is a:  Action, Third-person, 3D,  Stealth, Third-person game made by Sucker Punch Productions, Nixxes Software, Sony Interactive Entertainment",
+                category: " Action, Third-person, 3D,  Stealth, Third-person ",
+                size: "59.7GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1BVzBOSBcuVFzhxRLTaaFRryHL0gJE2NgjX1P_pxdHsg/export?format=xlsx",
+                downloads: "",
+                uploadDate: "10/10/25",
+                rating: 4.5/5,
+                tags: [ "Action", "Adventure" ]
+            },
+            {
+                id: 13,
+                title: "METAL GEAR SOLID Δ: SNAKE EATER – Digital Deluxe Edition",
+                description: "METAL GEAR SOLID Δ: SNAKE EATER – Digital Deluxe Edition is a: Action, Shooter, Stealth, Third-person game made by Sucker Punch Productions, Konami Digital Entertainment",
+                category: " Action, Shooter, Stealth, Third-person ",
+                size: "84.6 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1Y5s58HABMtXr-Y5itfAPwbwFasTb04yHW3mUj22mO3o/export?format=xlsx",
+                downloads: "",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action", "shooter" ]
+            },
+             {
+                id: 14,
+                title: "Hollow Knight: Silksong",
+                description: "Hollow Knight: Silksong is a Action, is a 2d game made by Team Cherry",
+                category: " Arcade, Jump and run, Side, 2D",
+                size: "2GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1o6YnmPS77dik158j7Uso_JBCvG0eNK11vvppEKutEMA/export?format=xlsx",
+                downloads: "over 6 million",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action", "Jump and run" ],
+
+            },
+            {
+                id: 15,
+                title: "Cronos: The New Dawn – Deluxe Edition",
+                description: "Cronos: The New Dawn – Deluxe Edition is a:  Action, Shooter, Survival, Third-person, 3D, Horror, Post-apocalypse game made by Bloober Team",
+                category: " Action, Shooter, Survival, Third-person, 3D, Horror, Post-apocalypse ",
+                size: "84.6 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1Y5s58HABMtXr-Y5itfAPwbwFasTb04yHW3mUj22mO3o/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action", "shooter" ]
+            },
+            {
+                id: 16,
+                title: "Cyberpunk 2077: Ultimate Edition",
+                description: "Cyberpunk 2077: Ultimate Edition is a Action, RPG, First-person, Third-person, 3D game made by CD Projekt RED, QLOC",
+                category: "Action, RPG, First-person, Third-person, 3D, Cyberpunk",
+                size: "from 55.7 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1Qfb8VavqcvyP1gI9DWEaeKVisMHiS1Kq2F2x_vgMrzY/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action", "RPG" , "Third-person" ]
+
+            },
+             {
+                id: 30,
+                title: "",
+                description: "",
+                category: "",
+                size: "",
+                downloadLink: "/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "", "", "", "", "" ]
+            },
+            {
+                id: 17,
+                title: "UNCHARTED: Legacy of Thieves Collection",
+                description: "CUNCHARTED: Legacy of Thieves Collection is a : Action, Shooter, Cover-based, Third-person, 3D game made by PlayStation PC LLC",
+                category: " Action, Shooter, Cover-based, Third-person, 3D",
+                size: "from 19.6 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1UGV_FK03rqZvoVCFJOQVizFR6M5scsI9zGXXn7epL_I/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action", "Third-person" ]
+
+            },
+            {
+                id: 18,
+                title: " ELDEN RING NIGHTREIGN: Deluxe Edition ",
+                description: " ELDEN RING NIGHTREIGN: Deluxe Edition  is a : Action, Survival, Third-person, 3D game made by From Software, Bandai Namco Entertainment",
+                category: " : Action, Survival, Third-person, 3D",
+                size: "from 13.8 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1hZufn7jUjcPLbyRDB87OrGjbmgiyKrxyVOmgs3FfIHI/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action", "Third-person" , "Survival" ]
+
+            },
+            {
+                id: 19,
+                title: "Clair Obscur: Expedition 33 – Deluxe Edition",
+                description: "  Clair Obscur: Expedition 33 – Deluxe Edition  is a : RPG, Third-person, 3D, Turn-based made game by Sandfall Interactive, Kepler Interactive",
+                category: "RPG, Third-person, 3D, Turn-based",
+                size: " 40 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/18G8jvu7GZYEM-RrAB-YKZ0n8upjzK-acrCPLFFGCZj8/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "RPG", "Third-person" , "3D" ]
+
+            },
+            {
+                id: 20,
+                title: "The Last of Us: Part II – Remastered ",
+                description: "  The Last of Us: Part II – Remastered is a : Action, Shooter, Stealth, Third-person, 3D, Horror game made by Naughty Dog LLC, Nixxes Software, Iron Galaxy Studios,",
+                category: "Action, Shooter, Stealth, Third-person, 3D",
+                size: " 40 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1lj8aC00HquBv1EmVKxd1EJrIPUo4mpvzup-WFO81q70/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action" , "Shooter" , "third-person" , "3D"]
+
+            },
+            {
+                id: 21,
+                title: "EA SPORTS FIFA 23",
+                description: " EA SPORTS FIFA 23 is a : Sports, Soccer, Third-person, 3D, Horror game made by EA Vancouver, EA Romania, Electronic Arts",
+                category: "Sports, Soccer, Third-person, 3D,",
+                size: " 65 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1_raXzEngPoFJaqB-x-rP5elciW9GLI3InvrImBPiQfc/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Sports" , "Soccer" , ", Third-person" , "3D" ]
+
+            },
+            {
+                id: 22,
+                title: "WUCHANG: Fallen Feathers – Deluxe Edition",
+                description: " WUCHANG: Fallen Feathers – Deluxe Edition, is a : RPG, Action RPG, Third-person, 3D game made by Leenzee, 505 Games",
+                category: "RPG, Action RPG, Third-person, 3D",
+                size: " 45.9 GB ",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1Sy4l0glCvR8OA_vQDKNpxsIhBR7bFgAfU18_bJu7fqg/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "RPG" , "ActionRGP" , ", Third-person" , "3D" ]
+
+            },
+            {
+                id: 23,
+                title: "METAL GEAR SOLID Δ: SNAKE EATER – Digital Deluxe Edition",
+                description: "  METAL GEAR SOLID Δ: SNAKE EATER – Digital Deluxe Edition, is a :  Action, Shooter, Stealth, Third-person game made by Konami Digital Entertainment",
+                category: " Action, Shooter, Stealth, Third-person",
+                size: " from 53.7 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1QanxzyShQMw2rPsFcsY3SVX6RGdWTXNZA3ZUDiMzpBQ/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action" , "Shooter" , "Stealth" , "3D" ]
+            },
+            {
+                id: 24,
+                title: " Call of Duty: Black Ops 6 ",
+                description: "   Call of Duty: Black Ops 6, is a :  Action, Shooter, First-person, 3D game made by  Activision, Raven Software, Treyarch",
+                category: " Action, Shooter, First-person, 3D",
+                size: " from 39.3 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1znb_uaXaqW42p0qa2YWsKdZI_8faAUERQuNmGouqhb4/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action" , "Shooter" , "First-person" , "3D" ]
+            },
+             {
+                id: 30,
+                title: "",
+                description: "",
+                category: "",
+                size: "",
+                downloadLink: "/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "", "", "", "", "" ]
+            },
+            {
+                id: 25,
+                title: "The Crew: Ultimate Edition",
+                description: " The Crew: Ultimate Edition , is a :  Racing, Open world, 3D, Cars game made by  Ubisoft Bucharest, Ivory Tower, Ubisoft Annecy, Ubisoft Entertainment, Ubisoft Pune, Ubisoft Reflections, Ubisoft Montpellier, Ubisoft Shanghai",
+                category: " Racing, Open world, 3D, Cars",
+                size: "26.6 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1hNGjqQxRU4_ypbwAD8HT3QJzb5kznxGmKr4o4b4nBZs/edit?usp=sharingexport?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Racing" , "Open world" , "3D" , "Cars" ]
+            },
+            {
+                id: 26,
+                title: "MindsEye",
+                description: " MindsEye, is a : Action, Shooter, Third-person, 3D game made by Build a Rocket Boy, IO Interactive",
+                category: "Action, Shooter, Third-person, 3D",
+                size: " 41.3 GB",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1cgXdCDVFj4mIn-EA_SfRruLKa6h23Zbj4B_PfiTf4rk/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action" , "Shooter" , "Third-person" , "3D" ]
+            },
+            {
+                id: 27,
+                title: "Mortal Kombat 1: Khaos Reigns Kollection",
+                description: "Mortal Kombat 1: Khaos Reigns Kollection, is a : Arcade, Fighting, Side, 3D game made by  NetherRealm Studios, Shiver Entertainment, Saber Interactive, WBIE",
+                category: "Arcade, Fighting, Side, 3D",
+                size: "from 32.6 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1cgXdCDVFj4mIn-EA_SfRruLKa6h23Zbj4B_PfiTf4rk/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action" , "Fighting" , "3D" ]
+            },
+            {
+                id: 28,
+                title: "Resident Evil 4: Ultimate HD Edition",
+                description: "Resident Evil 4: Ultimate HD Edition, is a : Action, Shooter, Survival, Third-person, 3D, Horror game made by Ubisoft Entertainment",
+                category: "Action, Shooter, Survival, Third-person, 3D, Horror",
+                size: " from 13.3 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1r_ObHwk-afjGh_NbqJ1sT0vt0d1ptXlvgjRNGtDZQR8/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action" , "Horror" , "Survial" ,"3D" ]
+            },
+            {
+                id: 29,
+                title: "Hollow Knigh",
+                description: "Hollow Knight, is a : Arcade, Action, Adventure, Jump and run, Side, 2D game made by Team Cherry",
+                category: "Action, Shooter, Survival, Third-person, 3D, Horror ",
+                size: "  814 MB/1 GB [Selective Download]",
+                downloadLink: "https://docs.google.com/spreadsheets/d/1r_ObHwk-afjGh_NbqJ1sT0vt0d1ptXlvgjRNGtDZQR8/export?format=xlsx",
+                downloads: "783921",
+                uploadDate: "10/10/25",
+                rating: 5,
+                tags: [ "Action" , "third-person" , "Survial" ,"2D" ]
+            },
+
+            // example code to entery a game remanber to add a the filds with rigth data fro bast profromces out of the code 
+           // {
+            //    id: 8,
+            //    title: "Kick the balls",
+            //    description: "kick the balls is a very fun game with alots of level to beat and is made with low end hardwere in mind",
+            //    category: "open world, 3D, fisrt-person, shooter",
+            //    size: "512MB",
+            //    downloadLink: "https://kicktheballs.com.pk",
+            //    downloads: 123529,
+            //   uploadDate: "7/10/25",
+            //    rating: 10,
+            //    tags: [ "FPS", "Openwordl" ]
+            //},
+        ];
+
+        // Initialize the game grid
+        function renderGames(gamesArray) {
+            gameGrid.innerHTML = '';
+            
+            if (gamesArray.length === 0) {
+                gameGrid.innerHTML = '<p class="no-games">No games found. Try a different search.</p>';
+                return;
+            }
+            
+            gamesArray.forEach(game => {
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                // when click downlode button show a add
+                gameCard.innerHTML = `
+                    <div class="game-thumb">
+                        <div>🎮</div>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">${game.title}</h3>
+                        <p class="game-description">${game.description}</p>
+                        <div class="game-tags">
+                            ${game.tags.map(tag => `<span class="game-tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="game-meta">
+                            <span>⭐ ${game.rating}/5</span>
+                            <span>${game.size}</span>
+                        </div>
+                        <div class="game-meta">
+                            <span>${game.downloads.toLocaleString()} downloads</span>
+                            <span>Uploaded: ${game.uploadDate}</span>
+                        </div>
+                        <button class="download-btn view-details" data-id="${game.id}">View Details</button>
+                    </div>
+                `;
+
+                gameGrid.appendChild(gameCard);
+            });
+            
+            // Add event listeners for view details buttons
+            document.querySelectorAll('.view-details').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const gameId = parseInt(this.getAttribute('data-id'));
+                    openGameModal(gameId);
+                });
+            });
+        }
+
+        // Open game details modal
+        function openGameModal(gameId) {
+            const game = games.find(g => g.id === gameId);
+            if (!game) return;
+            
+            modalContent.innerHTML = `
+                <div class="modal-game-thumb">
+                    <div>🎮</div>
+                </div>
+                <div class="modal-game-info">
+                    <h2 class="modal-game-title">${game.title}</h2>
+                    <p class="modal-game-description">${game.description}</p>
+                    <div class="modal-game-meta">
+                        <div class="meta-item">
+                            <div class="meta-label">Category</div>
+                            <div class="meta-value">${game.category}</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Size</div>
+                            <div class="meta-value">${game.size}</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Downloads</div>
+                            <div class="meta-value">${game.downloads.toLocaleString()}</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Rating</div>
+                            <div class="meta-value">⭐ ${game.rating}/5</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-label">Upload Date</div>
+                            <div class="meta-value">${game.uploadDate}</div>
+                        </div>
+                    </div>
+                    <div class="game-tags">
+                        ${game.tags.map(tag => `<span class="game-tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+                <a href="${game.downloadLink}" target="_blank" class="modal-download-btn" data-id="${game.id}">Download Now</a>
+            `;
+            
+            // Add event listener for download button in modal
+            const modalDownloadBtn = modalContent.querySelector('.modal-download-btn');
+            modalDownloadBtn.addEventListener('click', function() {
+                showNotification(`Downloading ${game.title}`, 'success');
+            });
+            
+            modal.style.display = 'block';
+        }
+
+        // Search functionality
+        function searchGames() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+            
+            let filteredGames = games;
+            
+            // Apply search filter
+            if (searchTerm !== '') {
+                filteredGames = filteredGames.filter(game => 
+                    game.title.toLowerCase().includes(searchTerm) ||
+                    game.description.toLowerCase().includes(searchTerm) ||
+                    game.category.toLowerCase().includes(searchTerm) ||
+                    game.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            // Apply category filter
+            if (activeFilter !== 'all') {
+                filteredGames = filteredGames.filter(game => 
+                    game.category.toLowerCase().includes(activeFilter) ||
+                    game.tags.some(tag => tag.toLowerCase().includes(activeFilter))
+                );
+            }
+            
+            renderGames(filteredGames);
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            // Remove any existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => notification.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Event listeners
+        searchBtn.addEventListener('click', searchGames);
+        searchInput.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchGames();
+            }
+        });
+
+        // Filter buttons
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                // Apply filter
+                searchGames();
+            });
+        });
+
+        // Modal close functionality
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Initial render
+        renderGames(games);
+    </script>
+</body>
+</html>
